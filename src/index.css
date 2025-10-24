@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+/* Global black-and-white theme variables and base styles */
+:root {
+	--bg:  #ffffff; /* default background (light mode)
+	--fg:  #000000; /* default foreground/text */
+	--muted: #808080; /* mid gray for muted text */
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg:  #000000;
+		--fg:  #ffffff;
+		--muted: #9a9a9a;
+	}
+}
+
+/* Apply minimal resets to use the variables by default */
+html, body, #root {
+	height: 100%;
+}
+body {
+	background-color: var(--bg);
+	color: var(--fg);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Utility examples: make sure default link styles are visible in B/W */
+a {
+	color: var(--fg);
+	text-decoration: underline;
+}
